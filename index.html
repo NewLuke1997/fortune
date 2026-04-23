@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>跨境运势签</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+:root {
+  --gold: #D4A853;
+  --gold-light: #F0D48A;
+  --red: #C43A31;
+  --bg: #1A0A0A;
+  --card: #2A1515;
+  --text: #F5E6C8;
+  --dim: rgba(245,230,200,0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 10%, rgba(212,168,83,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 90%, rgba(196,58,49,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.dot {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  animation: rise 7s infinite;
+}
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(100vh) scale(0); }
+  15% { opacity: 0.5; }
+  85% { opacity: 0.1; }
+  100% { opacity: 0; transform: translateY(-5vh) scale(1); }
+}
+
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 420px; margin: 0 auto;
+  padding: 16px;
+  min-height: 100vh;
+}
+
+/* 头部 */
+.head { text-align: center; padding: 36px 0 12px; }
+.head .icon { font-size: 52px; filter: drop-shadow(0 0 24px rgba(212,168,83,0.4)); }
+.head h1 {
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 36px; font-weight: 400;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), #B8860B);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: 8px; margin-top: 8px;
+}
+.head .sub { font-size: 12px; color: var(--dim); letter-spacing: 3px; margin-top: 6px; }
+
+.sep {
+  display: flex; align-items: center; gap: 10px;
+  margin: 18px 0; font-size: 11px; color: var(--gold); opacity: 0.4;
+}
+.sep::before, .sep::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* 表单卡片 */
+.card {
+  background: linear-gradient(145deg, rgba(42,21,21,0.92), rgba(24,10,10,0.96));
+  border: 1px solid rgba(212,168,83,0.18);
+  border-radius: 16px; padding: 22px 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(212,168,83,0.08);
+}
+.card-title {
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 18px; color: var(--gold);
+  text-align: center; letter-spacing: 3px; margin-bottom: 18px;
+}
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block; font-size: 11px; font-weight: 500;
+  color: var(--dim); margin-bottom: 6px; letter-spacing: 1px;
+}
+.field select, .field input {
+  width: 100%; padding: 11px 14px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(212,168,83,0.18);
+  border-radius: 10px; color: var(--text);
+  font-size: 15px; font-family: inherit;
+  outline: none; transition: border-color .2s;
+  -webkit-appearance: none; appearance: none;
+}
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='%23D4A853' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+  padding-right: 32px;
+}
+.field select:focus, .field input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212,168,83,0.08);
+}
+.field select option { background: #2A1515; }
+
+.go-btn {
+  width: 100%; padding: 15px; margin-top: 6px;
+  background: linear-gradient(135deg, var(--red), #A52A2A);
+  border: none; border-radius: 12px;
+  color: var(--gold-light);
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 22px; letter-spacing: 8px;
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: transform .15s;
+}
+.go-btn::before {
+  content: ''; position: absolute; inset: -50%;
+  background: radial-gradient(circle, rgba(212,168,83,0.12) 0%, transparent 60%);
+  animation: spin 4s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.go-btn:active { transform: scale(0.97); }
+.go-btn:disabled { opacity: 0.5; cursor: default; }
+
+/* 结果 */
+.result {
+  display: none; text-align: center;
+  background: linear-gradient(145deg, rgba(42,21,21,0.96), rgba(18,6,6,0.98));
+  border: 1px solid rgba(212,168,83,0.25);
+  border-radius: 16px; padding: 28px 18px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  animation: pop .6s ease;
+}
+.result.show { display: block; }
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.corner { position: absolute; width: 32px; height: 32px; opacity: 0.25; }
+.c-tl { top: 6px; left: 6px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+.c-tr { top: 6px; right: 6px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+.c-bl { bottom: 6px; left: 6px; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+.c-br { bottom: 6px; right: 6px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+
+.r-icon { font-size: 60px; margin: 8px 0; animation: bounce .5s .3s both; filter: drop-shadow(0 0 16px rgba(212,168,83,0.3)); }
+@keyframes bounce { 0% { transform: scale(0); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+.r-level {
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 36px; letter-spacing: 8px; margin: 4px 0;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  0% { text-shadow: 0 0 8px rgba(212,168,83,0.3); }
+  100% { text-shadow: 0 0 24px rgba(212,168,83,0.6); }
+}
+.lv-ss { color: #FFD700; }
+.lv-s  { color: #FFA500; }
+.lv-a  { color: #90EE90; }
+.lv-b  { color: #87CEEB; }
+.lv-c  { color: #A0A0A0; }
+
+.r-stars { font-size: 18px; letter-spacing: 4px; margin: 4px 0 14px; }
+
+.r-text {
+  font-size: 14px; line-height: 1.9; color: var(--text);
+  margin: 14px 0; padding: 0 4px; text-align: left;
+}
+
+.r-poem {
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 16px; line-height: 2; color: var(--gold);
+  margin: 14px 0; padding: 10px 12px;
+  background: rgba(212,168,83,0.04);
+  border-left: 3px solid rgba(212,168,83,0.25);
+  border-radius: 6px; text-align: left;
+}
+
+.r-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px; margin: 18px 0;
+}
+.rs { background: rgba(0,0,0,0.2); border-radius: 10px; padding: 10px 6px; }
+.rs .v { font-size: 20px; font-weight: 700; color: var(--gold); }
+.rs .l { font-size: 10px; color: var(--dim); margin-top: 3px; }
+
+.lucky-sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(212,168,83,0.1); }
+.lucky-sec h4 { font-size: 11px; color: var(--dim); letter-spacing: 2px; margin-bottom: 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.tag {
+  padding: 3px 10px;
+  background: rgba(212,168,83,0.08);
+  border: 1px solid rgba(212,168,83,0.15);
+  border-radius: 16px; font-size: 11px; color: var(--gold);
+}
+
+.tips {
+  display: none;
+  background: rgba(42,21,21,0.5);
+  border: 1px solid rgba(212,168,83,0.1);
+  border-radius: 12px; padding: 14px; margin-top: 14px;
+}
+.tips.show { display: block; }
+.tips h4 { font-size: 12px; color: var(--gold); margin-bottom: 8px; }
+.tips ul { list-style: none; font-size: 13px; line-height: 2; color: var(--dim); }
+.tips li::before { content: '· '; color: var(--gold); }
+
+.actions { display: none; margin-top: 14px; }
+.actions.show { display: flex; flex-direction: column; gap: 10px; }
+.act-btn {
+  width: 100%; padding: 12px;
+  background: rgba(212,168,83,0.1);
+  border: 1px solid rgba(212,168,83,0.2);
+  border-radius: 10px; color: var(--gold);
+  font-size: 14px; cursor: pointer;
+  transition: transform .15s;
+}
+.act-btn:active { transform: scale(0.97); }
+
+/* 微信二维码区域 */
+.wx-section {
+  margin-top: 14px;
+  background: linear-gradient(145deg, rgba(42,21,21,0.7), rgba(30,14,14,0.8));
+  border: 1px solid rgba(212,168,83,0.15);
+  border-radius: 14px;
+  padding: 20px 16px;
+  text-align: center;
+}
+.wx-section .wx-title {
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 16px; color: var(--gold);
+  letter-spacing: 2px; margin-bottom: 6px;
+}
+.wx-section .wx-desc {
+  font-size: 12px; color: var(--dim);
+  margin-bottom: 14px; line-height: 1.6;
+}
+.wx-qr-wrap {
+  display: inline-block;
+  padding: 10px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.wx-qr-wrap img {
+  width: 180px; height: 180px;
+  display: block;
+  border-radius: 4px;
+}
+.wx-section .wx-tip {
+  font-size: 11px; color: var(--dim);
+  margin-top: 10px;
+}
+.wx-section .wx-tip em {
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* 底部名片 */
+.contact-bar {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(42,21,21,0.5);
+  border: 1px solid rgba(212,168,83,0.1);
+  border-radius: 12px;
+}
+.contact-bar .cb-avatar {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #07C160, #06AD56);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.contact-bar .cb-info { flex: 1; }
+.contact-bar .cb-name { font-size: 14px; font-weight: 600; }
+.contact-bar .cb-role { font-size: 11px; color: var(--dim); margin-top: 2px; }
+.contact-bar .cb-btn {
+  padding: 6px 14px;
+  background: #07C160;
+  border: none; border-radius: 6px;
+  color: #fff; font-size: 12px; font-weight: 500;
+  cursor: pointer;
+}
+
+.mini-card {
+  background: rgba(42,21,21,0.4);
+  border: 1px solid rgba(212,168,83,0.08);
+  border-radius: 12px; padding: 14px; margin-top: 14px;
+}
+.mini-card h4 { font-size: 12px; color: var(--gold); margin-bottom: 8px; }
+.mini-card ul { list-style: none; font-size: 12px; line-height: 1.9; color: var(--dim); }
+.mini-card li::before { content: '· '; color: var(--gold); }
+
+.foot {
+  text-align: center; padding: 20px 0 32px;
+  font-size: 10px; color: rgba(245,230,200,0.15); letter-spacing: 1px;
+}
+
+.ldots { display: inline-flex; gap: 4px; }
+.ldots span {
+  width: 7px; height: 7px; background: var(--gold); border-radius: 50%;
+  animation: dp 1.4s infinite both;
+}
+.ldots span:nth-child(2) { animation-delay: .2s; }
+.ldots span:nth-child(3) { animation-delay: .4s; }
+@keyframes dp { 0%,80%,100% { transform: scale(.5); opacity: .3; } 40% { transform: scale(1); opacity: 1; } }
+
+.confetti-box { position: fixed; inset: 0; pointer-events: none; z-index: 99; overflow: hidden; }
+.conf {
+  position: absolute; top: -10px;
+  animation: cfall 3s ease-in forwards;
+}
+@keyframes cfall {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%,60% { transform: translateX(-3px); }
+  40%,80% { transform: translateX(3px); }
+}
+.shake { animation: shake .4s ease; }
+</style>
+</head>
+<body>
+
+<div class="particles" id="P"></div>
+<div class="confetti-box" id="C"></div>
+
+<div class="wrap">
+  <div class="head">
+    <div class="icon">🔮</div>
+    <h1>跨境运势签</h1>
+    <div class="sub">· 今日你爆单了吗 ·</div>
+  </div>
+
+  <div class="sep">✦</div>
+
+  <!-- 表单 -->
+  <div class="card">
+    <div class="card-title">☯ 填写信息 算你今日财运 ☯</div>
+
+    <div class="field">
+      <label>🏪 你的主营平台</label>
+      <select id="sP">
+        <option value="">请选择平台…</option>
+        <option value="ml">🟡 Mercado Libre 美客多</option>
+        <option value="amz">📦 Amazon 亚马逊</option>
+        <option value="shp">🛒 Shopee 虾皮</option>
+        <option value="ali">🔵 AliExpress 速卖通</option>
+        <option value="tik">🎵 TikTok Shop</option>
+        <option value="tem">🟠 Temu</option>
+        <option value="she">👗 SHEIN</option>
+        <option value="laz">🔴 Lazada</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>🏷️ 你的主营品类</label>
+      <select id="sC">
+        <option value="">请选择品类…</option>
+        <option value="elec">🔌 电子配件</option>
+        <option value="phone">📱 手机配件</option>
+        <option value="home">🏠 家居用品</option>
+        <option value="fashion">👗 服装配饰</option>
+        <option value="beauty">💄 美妆个护</option>
+        <option value="toy">🧸 玩具母婴</option>
+        <option value="sport">⚽ 运动户外</option>
+        <option value="auto">🚗 汽车配件</option>
+        <option value="pet">🐾 宠物用品</option>
+        <option value="tool">🔧 工具五金</option>
+        <option value="bag">👜 箱包皮具</option>
+        <option value="jewel">💍 珠宝饰品</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>🎂 你的出生日期</label>
+      <input type="date" id="sB" value="1995-06-15">
+    </div>
+
+    <button class="go-btn" id="goBtn" onclick="go()">🔮 求签</button>
+  </div>
+
+  <!-- 结果 -->
+  <div class="result" id="res">
+    <div class="corner c-tl"></div><div class="corner c-tr"></div>
+    <div class="corner c-bl"></div><div class="corner c-br"></div>
+    <div class="r-icon" id="rI"></div>
+    <div class="r-level" id="rL"></div>
+    <div class="r-stars" id="rS"></div>
+    <div class="r-text" id="rT"></div>
+    <div class="r-poem" id="rP"></div>
+    <div class="r-stats" id="rSt"></div>
+    <div class="lucky-sec">
+      <h4>✨ 今日幸运加持</h4>
+      <div class="tags" id="rLu"></div>
+    </div>
+  </div>
+
+  <div class="tips" id="tips">
+    <h4>📜 今日宜忌</h4>
+    <ul id="tipsUl"></ul>
+  </div>
+
+  <div class="actions" id="acts">
+    <button class="act-btn" onclick="go()">🔄 再求一签</button>
+    <button class="act-btn" onclick="share()">📤 分享给同在跨境的兄弟</button>
+  </div>
+
+  <div class="sep">✦</div>
+
+  <!-- 微信二维码 -->
+  <div class="wx-section">
+    <div class="wx-title">🛞 添加好友 获取跨境干货</div>
+    <div class="wx-desc">
+      扫码添加微信好友<br>
+      每日推送 · 选品情报 · 平台动态 · 爆单秘籍
+    </div>
+    <div class="wx-qr-wrap">
+      <!-- ⬇⬇⬇ 把你的微信二维码图片放到同目录下命名为 wx.jpg ⬇⬇⬇ -->
+      <img src="wx.jpg" alt="微信二维码" onerror="this.parentElement.innerHTML='<div style=\'width:180px;height:180px;display:flex;align-items:center;justify-content:center;color:#999;font-size:13px;background:#f5f5f5;border-radius:4px\'>请放置 wx.jpg</div>'">
+    </div>
+    <div class="wx-tip">长按识别二维码 · 添加好友有 <em>惊喜</em></div>
+  </div>
+
+  <!-- 联系名片 -->
+  <div class="contact-bar">
+    <div class="cb-avatar">💬</div>
+    <div class="cb-info">
+      <div class="cb-name">跨境老司机</div>
+      <div class="cb-role">跨境电商运营 · 选品专家</div>
+    </div>
+    <button class="cb-btn" onclick="document.querySelector('.wx-section').scrollIntoView({behavior:'smooth'})">加好友</button>
+  </div>
+
+  <div class="sep">✦</div>
+
+  <div class="mini-card">
+    <h4>🎲 跨境冷知识</h4>
+    <ul>
+      <li>巴西人最喜欢在周二下单</li>
+      <li>墨西哥的物流平均时效 8-15 天</li>
+      <li>阿根廷人超爱中国的小家电</li>
+      <li>美客多的退货率比亚马逊低 40%</li>
+    </ul>
+  </div>
+
+  <div class="foot">跨境运势签 · 纯属娱乐 · 爆单靠实力<br>Made with ❤️ for 跨境打工人</div>
+</div>
+
+<script>
+// 粒子
+(function(){const c=document.getElementById('P');for(let i=0;i<18;i++){const d=document.createElement('div');d.className='dot';d.style.left=Math.random()*100+'%';d.style.animationDelay=Math.random()*7+'s';d.style.animationDuration=(5+Math.random()*4)+'s';d.style.width=d.style.height=(2+Math.random()*3)+'px';c.appendChild(d)}})();
+
+const D={
+  ss:{icon:'🐉',lv:'大吉大利',cls:'lv-ss',stars:'★★★★★',txt:[
+    '今日紫气东来，财星高照！你的店铺将迎来一波流量洪峰，订单如雪花般飞来。建议提前备好库存，今天可能要加班打包了！',
+    '天降横财之日！你之前优化的 listing 今天会突然被算法翻牌，曝光量暴涨 300%。赶紧检查库存，别爆单了却发不出货！',
+    '龙抬头的好日子！你的竞品今天会出问题（断货/差评），而你正好接住这波流量。稳住，你就是今天的品类之王！'
+  ],poem:[
+    '东风吹来满店春，\n一夜爆单不是梦。\n库存备足心不慌，\n跨境之路上青云。',
+    '财神今日到你家，\n订单如雨哗哗下。\n打包发货忙不停，\n跨境大佬就是你。',
+    '紫气东来照店铺，\n流量暴涨挡不住。\n竞品断货你接盘，\n今日利润翻一番。'
+  ],stats:[['爆单概率','98%'],['流量指数','🔥🔥🔥'],['利润预估','+280%']],
+   lucky:['红色鼠标垫','东南方位办公','下午3点调广告','喝奶茶','穿红色'],
+   tips:['宜：加大广告预算','宜：上架新品','宜：参加平台活动','忌：和供应商砍价太狠','忌：摸鱼']},
+  s:{icon:'🐯',lv:'上上签',cls:'lv-s',stars:'★★★★☆',txt:[
+    '虎虎生威的一天！今天的广告转化率会比平时高 50%，建议适当提高出价抢排名。有个大卖可能要找你谈合作，抓住机会！',
+    '运势不错哦！今天的自然流量会比昨天多，之前收藏你店铺的人会集中下单。记得优化一下 A+ 页面，转化还能再提一提。',
+    '今天适合搞大事！平台有个新活动刚好适合你的品类，报名参加能吃到一波红利。犹豫就会败北，果断报名！'
+  ],poem:[
+    '虎啸风生运势强，\n订单稳步往上涨。\n广告转化创新高，\n今日收入喜洋洋。',
+    '天时地利人和齐，\n店铺流量节节提。\n抓住机会莫犹豫，\n爆单就在今天起。'
+  ],stats:[['爆单概率','78%'],['流量指数','🔥🔥'],['利润预估','+150%']],
+   lucky:['绿色植物','上午10点优化','喝咖啡','戴银饰','听音乐'],
+   tips:['宜：优化关键词','宜：回复买家消息','宜：研究竞品','忌：冲动降价','忌：忽略差评']},
+  a:{icon:'🐴',lv:'中上签',cls:'lv-a',stars:'★★★☆☆',txt:[
+    '马到成功之兆！今天整体运势平稳偏上，订单量和昨天差不多。适合做基础优化工作，比如更新主图、调整价格策略。',
+    '稳中有升的一天。今天退货率会比较低，利润比平时好一点。建议把精力放在老客户维护上，复购率会有惊喜。',
+    '今日运势尚可，适合稳扎稳打。你的某个 SKU 今天会表现不错，可以考虑加大这个品的广告投入。'
+  ],poem:[
+    '千里之行始足下，\n稳扎稳打不着急。\n今日虽无大惊喜，\n细水长流才是真。',
+    '平平稳稳过一天，\n订单虽少利润甜。\n做好基础勤优化，\n厚积薄发在明天。'
+  ],stats:[['爆单概率','52%'],['流量指数','🔥'],['利润预估','+45%']],
+   lucky:['蓝色杯子','整理桌面','午休小憩','吃水果','下午茶'],
+   tips:['宜：整理库存','宜：学习新知识','宜：回复邮件','忌：盲目跟卖','忌：熬夜']},
+  b:{icon:'🐑',lv:'平签',cls:'lv-b',stars:'★★☆☆☆',txt:[
+    '今天运势一般般～订单量可能比平时少一点，别慌，这是正常的波动。适合做内功修炼：优化 listing、研究市场趋势。',
+    '平平淡淡才是真。今天可能没什么大单，但也不会出什么幺蛾子。利用这个时间整理供应链，为下次爆单做准备。',
+    '今天适合韬光养晦。广告效果一般，建议降低出价省点钱。把时间花在选品上，下一个爆款可能就在你的收藏夹里。'
+  ],poem:[
+    '今日运势平平过，\n不急不躁心平和。\n养精蓄锐待时机，\n明日定有好收获。',
+    '山重水复疑无路，\n柳暗花明又一村。\n今日虽平莫气馁，\n好运明天就来临。'
+  ],stats:[['爆单概率','25%'],['流量指数','💨'],['利润预估','+10%']],
+   lucky:['黄色便利贴','整理文件','喝温水','散步15分钟','早睡'],
+   tips:['宜：复盘数据','宜：整理供应链','宜：学习课程','忌：盲目烧广告','忌：焦虑']},
+  c:{icon:'🐢',lv:'下签',cls:'lv-c',stars:'★☆☆☆☆',txt:[
+    'emmm…今天运势有点拉胯。可能会遇到小问题：差评、退货、广告费飙升。别慌！这是跨境电商的日常，扛过去就是晴天。',
+    '今天建议低调行事。可能有竞品在搞你（恶意差评/跟卖），注意检查 listing 有没有被篡改。做好防御，别主动出击。',
+    '今日宜躺平（开玩笑的）。物流可能会延迟，买家可能会催单，但这些都是小事。保持好心态，明天会更好的！'
+  ],poem:[
+    '今日运势虽不济，\n莫要心急莫要慌。\n养精蓄锐等风来，\n逆风翻盘看明天。',
+    '风雨过后见彩虹，\n今日低谷莫消沉。\n韬光养晦蓄实力，\n他日定能再翻身。'
+  ],stats:[['爆单概率','5%'],['流量指数','🌧️'],['利润预估','-15%']],
+   lucky:['黑色鼠标垫','检查listing','备份数据','吃顿好的','早点下班'],
+   tips:['宜：检查listing','宜：备份数据','宜：休息调整','忌：冲动改价','忌：和买家吵架','忌：看竞品销量']}
+};
+
+const PB={ml:'美客多今天对巴西站有流量扶持，你的曝光会比平时多',amz:'亚马逊的 A9 算法今天在调整，有机位变动的红利',shp:'Shopee 今天有闪购活动，报名的话流量翻倍',ali:'速卖通的联盟推广今天效果特别好，建议开起来',tik:'TikTok 的短视频推荐算法今天很活跃，发个视频试试',tem:'Temu 今天在疯狂补贴，你的价格优势会被放大',she:'SHEIN 的新品流量池今天开放了，赶紧上新',laz:'Lazada 今天有跨店满减活动，客单价会提升'};
+const CA={elec:'电子配件今天竞争激烈，建议突出差异化卖点',phone:'手机配件永远有市场，今天关注新机型的壳膜',home:'家居品类今天搜索量上涨，可能是换季需求',fashion:'服装类今天退货率可能偏高，主图要更真实',beauty:'美妆个护今天复购率很高，老客户是金矿',toy:'玩具品类周末销量更好，今天可以做预热',sport:'运动户外今天表现平稳，等节假日再发力',auto:'汽车配件是个闷声发财的品类，今天继续稳',pet:'宠物用品今天很暖，买家心情好转化就高',tool:'工具五金客单价高但转化稳，今天适合',bag:'箱包品类今天可能有大单，注意 B2B 询盘',jewel:'珠宝饰品今天适合做节日营销预热'};
+
+function go(){
+  const p=document.getElementById('sP').value,c=document.getElementById('sC').value,b=document.getElementById('sB').value;
+  if(!p||!c||!b){shakeBtn();return}
+  const btn=document.getElementById('goBtn');btn.disabled=true;
+  btn.innerHTML='<span class="ldots"><span></span><span></span><span></span></span> 算命先生掐指一算…';
+  setTimeout(()=>{const lv=calcLv(p,c,b);show(lv,p,c);btn.disabled=false;btn.innerHTML='🔮 再求一签'},2200);
+}
+
+function calcLv(p,c,b){
+  const t=new Date(),bd=new Date(b);
+  const s=(t.getDate()+t.getMonth()*31+bd.getDate()+bd.getMonth()*31+p.length*7+c.length*13)*17+t.getDate()*31;
+  const v=s%100;
+  if(v>=85)return'ss';if(v>=65)return's';if(v>=40)return'a';if(v>=20)return'b';return'c';
+}
+
+function show(lv,p,c){
+  const d=D[lv],i=Math.floor(Math.random()*d.txt.length);
+  document.getElementById('rI').textContent=d.icon;
+  const le=document.getElementById('rL');le.textContent=d.lv;le.className='r-level '+d.cls;
+  document.getElementById('rS').textContent=d.stars;
+  let txt=d.txt[i];
+  if(PB[p])txt+='\n\n【平台加持】'+PB[p];
+  if(CA[c])txt+='\n\n【品类建议】'+CA[c];
+  document.getElementById('rT').textContent=txt;
+  document.getElementById('rP').textContent=d.poem[i];
+  document.getElementById('rSt').innerHTML=d.stats.map(s=>`<div class="rs"><div class="v">${s[1]}</div><div class="l">${s[0]}</div></div>`).join('');
+  document.getElementById('rLu').innerHTML=d.lucky.map(l=>`<span class="tag">${l}</span>`).join('');
+  document.getElementById('tips').classList.add('show');
+  document.getElementById('tipsUl').innerHTML=d.tips.map(t=>`<li>${t}</li>`).join('');
+  document.getElementById('res').classList.add('show');
+  document.getElementById('acts').classList.add('show');
+  if(lv==='ss'||lv==='s')confetti();
+  setTimeout(()=>document.getElementById('res').scrollIntoView({behavior:'smooth',block:'center'}),300);
+}
+
+function shakeBtn(){
+  const btn=document.getElementById('goBtn');btn.classList.add('shake');
+  setTimeout(()=>btn.classList.remove('shake'),400);
+  ['sP','sC','sB'].forEach(id=>{const el=document.getElementById(id);if(!el.value){el.style.borderColor='#C43A31';setTimeout(()=>el.style.borderColor='',1500)}});
+}
+
+function confetti(){
+  const box=document.getElementById('C');box.innerHTML='';
+  const cols=['#D4A853','#C43A31','#FFD700','#FF6347','#FFA500','#90EE90'];
+  for(let i=0;i<40;i++){const c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cols[Math.floor(Math.random()*cols.length)];c.style.animationDelay=Math.random()*2+'s';c.style.animationDuration=(2+Math.random()*2)+'s';c.style.borderRadius=Math.random()>.5?'50%':'0';c.style.width=c.style.height=(5+Math.random()*7)+'px';box.appendChild(c)}
+  setTimeout(()=>box.innerHTML='',4000);
+}
+
+function share(){
+  const lv=document.getElementById('rL').textContent;
+  const t=`🔮 我在「跨境运势签」抽到了【${lv}】！快来测测你今天能不能爆单 👉`;
+  if(navigator.share)navigator.share({title:'跨境运势签',text:t});
+  else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('已复制，快去粘贴分享！'));
+  else prompt('复制以下内容分享：',t);
+}
+</script>
+</body>
+</html>
